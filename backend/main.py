@@ -17,7 +17,7 @@ nltk.download("stopwords", quiet=True)
 nltk.download("wordnet", quiet=True)
 nltk.download("punkt_tab", quiet=True)
 
-app = FastAPI(title="Resume Analyzer API (Free - No API Key)", version="2.0.0")
+app = FastAPI(title="Resume Analyzer API (Free - No API Key)", version="2.1.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -46,11 +46,17 @@ TECH_SKILLS = [
     # Data & ML
     "machine learning","deep learning","tensorflow","pytorch","keras","pandas","numpy","scikit-learn",
     "nlp","computer vision","data science","spark","hadoop","tableau","powerbi",
+    # Generative AI & LLMs
+    "langchain","llamaindex","huggingface","transformers","rag","retrieval augmented generation",
+    "llm","large language models","llama","gpt","openai","groq","prompt engineering",
+    "vector database","faiss","pinecone","chroma","embeddings","semantic search",
+    "fine-tuning","ner","named entity recognition","bertopic","ragas",
     # Soft skills
     "communication","teamwork","leadership","problem solving","agile","scrum","project management",
     "analytical","critical thinking","collaboration","time management",
     # Other tech
-    "git","jira","confluence","figma","photoshop","unit testing","tdd","oop","mvc","microservices"
+    "git","jira","confluence","figma","photoshop","unit testing","tdd","oop","mvc","microservices",
+    "streamlit","vercel","postman"
 ]
 
 IMPROVEMENT_TEMPLATES = [
@@ -214,7 +220,7 @@ def analyze(resume_text: str, job_description: str) -> dict:
 # ── Routes ────────────────────────────────────────────────────────────────────
 @app.get("/")
 def root():
-    return {"message": "Resume Analyzer API (Free — No API Key Required)", "version": "2.0.0"}
+    return {"message": "Resume Analyzer API (Free — No API Key Required)", "version": "2.1.0"}
 
 @app.get("/health")
 def health():
